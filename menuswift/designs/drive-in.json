@@ -1,0 +1,6 @@
+{
+  "name": "Drive-In", "about": "Bright blue and orange, outlined cards",
+  "color_primary": "#0037b0", "color_accent": "#a73a00", "color_bg": "#f7f9fb", "color_card": "#ffffff", "color_soft": "#f2f4f6", "color_dark": "#191c1e", "color_text": "#191c1e", "color_muted": "#434655", "color_border": "#c4c5d7",
+  "font_heading": "bricolage-grotesque", "font_body": "public-sans", "font_price": "public-sans", "heading_weight": "700", "heading_case": "none",
+  "radius": "20", "card_style": "outline", "button_shape": "round", "header_layout": "center-nav", "header_tone": "card", "footer_tone": "soft", "price_style": "plain", "photo_fit": "cover", "photo_edge": "inset"
+}

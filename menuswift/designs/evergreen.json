@@ -1,0 +1,6 @@
+{
+  "name": "Evergreen", "about": "Calm coffee-house green",
+  "color_primary": "#00482f", "color_accent": "#6f500b", "color_bg": "#fcf9f8", "color_card": "#ffffff", "color_soft": "#f0eded", "color_dark": "#00482f", "color_text": "#1b1c1c", "color_muted": "#3f4943", "color_border": "#dbe1dc",
+  "font_heading": "plus-jakarta-sans", "font_body": "plus-jakarta-sans", "font_price": "plus-jakarta-sans", "heading_weight": "600", "heading_case": "none",
+  "radius": "12", "card_style": "shadow", "button_shape": "round", "header_layout": "left-nav", "header_tone": "card", "footer_tone": "soft", "price_style": "plain", "photo_fit": "cover", "photo_edge": "full"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Bistro", "about": "Elegant dark accents and serif headings",
+  "color_primary": "#7a2e1d", "color_accent": "#4d5b2a", "color_bg": "#faf7f2", "color_card": "#ffffff", "color_soft": "#f0e9dd", "color_dark": "#22201d", "color_text": "#22201d", "color_muted": "#5f574c", "color_border": "#dccfb9",
+  "font_heading": "playfair-display", "font_body": "dm-sans", "font_price": "dm-sans", "heading_weight": "700", "heading_case": "none",
+  "radius": "4", "card_style": "outline", "button_shape": "square", "header_layout": "center-logo", "header_tone": "page", "footer_tone": "dark", "price_style": "plain", "photo_fit": "cover", "photo_edge": "full"
+}

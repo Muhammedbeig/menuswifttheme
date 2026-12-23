@@ -1,0 +1,6 @@
+{
+  "name": "Bayou", "about": "Loud orange, thick outlines, playful headings",
+  "color_primary": "#c94f00", "color_accent": "#c41e3a", "color_bg": "#f4f4f4", "color_card": "#ffffff", "color_soft": "#fff4ea", "color_dark": "#1f1f1f", "color_text": "#1f1f1f", "color_muted": "#57534e", "color_border": "#e2ddd6",
+  "font_heading": "fredoka", "font_body": "plus-jakarta-sans", "font_price": "jetbrains-mono", "heading_weight": "700", "heading_case": "none",
+  "radius": "16", "card_style": "thick", "button_shape": "round", "header_layout": "center-nav", "header_tone": "card", "footer_tone": "brand", "price_style": "badge", "photo_fit": "cover", "photo_edge": "full"
+}

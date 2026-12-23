@@ -1,0 +1,150 @@
+{
+  "about": "Every block a page can be made of. Use these names in save_page. Nothing else is accepted.",
+  "values": {
+    "tone": ["page", "soft", "card", "brand", "accent", "dark"],
+    "color": ["primary", "accent", "ink", "muted", "page", "card", "soft", "dark"],
+    "size": ["small", "medium", "large", "x-large", "huge"],
+    "align": ["left", "center", "right"]
+  },
+  "blocks": {
+    "hero": {
+      "use": "First thing on a homepage. Put updated, one heading with level 1, text and search inside. Only once per page.",
+      "fields": {
+        "layout": { "is": ["split", "center", "card"], "default": "split", "about": "split = text left and photo right, center = centered text, card = text in a box" },
+        "tone": { "is": "tone", "default": "soft" },
+        "photo": { "is": "photo", "about": "Photo number. Only shown with layout split." },
+        "dish": { "is": "dish", "about": "Dish shown under the photo with its live price. Its photo is used when photo is empty." },
+        "badge": { "is": "text", "about": "Short label on the photo" },
+        "blocks": { "is": "blocks" }
+      },
+      "example": { "type": "hero", "layout": "split", "photo": 12, "dish": "Double Cheeseburger", "blocks": [{ "type": "updated" }, { "type": "heading", "level": 1, "text": "Burger menu with prices" }, { "type": "text", "text": "All prices in one place." }, { "type": "search" }] }
+    },
+    "section": {
+      "use": "A band across the page. Everything after the hero goes into sections. Change tone between sections to separate them.",
+      "fields": {
+        "tone": { "is": "tone", "default": "page", "about": "page = page background, soft = soft background, card = white, brand = main colour, accent = second colour, dark = dark" },
+        "space": { "is": ["normal", "small"], "default": "normal" },
+        "narrow": { "is": "yesno", "default": false, "about": "For long text" },
+        "anchor": { "is": "anchor", "about": "Short name such as questions, so that a link to #questions jumps here" },
+        "blocks": { "is": "blocks" }
+      },
+      "example": { "type": "section", "tone": "soft", "blocks": [{ "type": "heading", "text": "Popular items" }, { "type": "menu", "source": "all", "limit": 6 }] }
+    },
+    "menu": {
+      "use": "Shows dishes with live prices. The only way to show dishes, deals and price tables.",
+      "fields": {
+        "view": { "is": ["cards", "list", "table"], "default": "cards", "about": "table turns sizes into columns" },
+        "source": { "is": ["all", "sections", "items"], "default": "all", "about": "sections = use categories, items = use dishes" },
+        "categories": { "is": "categories", "about": "Category names" },
+        "dishes": { "is": "dishes", "about": "Dish names, in the order you want" },
+        "columns": { "is": "number", "min": 1, "max": 5, "default": 3 },
+        "limit": { "is": "number", "min": 0, "max": 1500, "default": 0, "about": "0 = no limit" },
+        "group": { "is": "yesno", "default": false, "about": "A heading for each category" },
+        "filters": { "is": "yesno", "default": true, "about": "Category buttons above the dishes" },
+        "sort": { "is": "yesno", "default": false },
+        "count": { "is": "yesno", "default": false },
+        "photos": { "is": "yesno", "default": true, "about": "true, false. The label (badge) sits on the photo." },
+        "desc": { "is": "yesno", "default": true },
+        "sizes": { "is": "yesno", "default": true },
+        "ads": { "is": "yesno", "default": true }
+      },
+      "example": { "type": "menu", "view": "cards", "source": "sections", "categories": ["Burgers"], "columns": 3, "filters": false }
+    },
+    "categories": {
+      "use": "Tiles that link to the categories, with an icon or photo and the lowest price.",
+      "fields": {
+        "look": { "is": ["icon", "photo"], "default": "icon" },
+        "columns": { "is": "number", "min": 2, "max": 6, "default": 4 },
+        "categories": { "is": "categories", "about": "Empty = all" },
+        "price": { "is": "yesno", "default": true },
+        "text": { "is": "yesno", "default": true }
+      },
+      "example": { "type": "categories", "look": "photo", "columns": 4 }
+    },
+    "search": {
+      "use": "Search box. Visitors type a dish and see its price.",
+      "fields": {
+        "placeholder": { "is": "text" },
+        "button": { "is": "text" },
+        "label": { "is": "text", "about": "Text before the quick links" },
+        "quick": { "is": "text", "about": "Dish names, separated by commas" }
+      },
+      "example": { "type": "search", "label": "Quick look:", "quick": "Cheeseburger, Fries" }
+    },
+    "faq": {
+      "use": "Questions that open when pressed. Google can read them.",
+      "fields": {
+        "columns": { "is": "number", "min": 1, "max": 2, "default": 2 },
+        "questions": { "is": "questions", "about": "List of { question, answer, open }. An answer is text, or a list of paragraphs. open: true shows the answer from the start." }
+      },
+      "example": { "type": "faq", "columns": 2, "questions": [{ "question": "How much is a cheeseburger?", "answer": "It costs {price: Double Cheeseburger} on average." }] }
+    },
+    "form": {
+      "use": "Contact form. Messages are emailed to the owner and kept in the admin under Messages. The owner sets the email address in Customize.",
+      "fields": {
+        "topics": { "is": "text", "about": "Choices for the topic list, separated by commas. Empty = no list." },
+        "button": { "is": "text", "about": "Empty = Send message" },
+        "done": { "is": "text", "about": "Text after sending. Empty = standard text." }
+      },
+      "example": { "type": "form", "topics": "Wrong price, Missing item, Something else" }
+    },
+    "updated": {
+      "use": "Date of the last change, by itself.",
+      "fields": { "text": { "is": "text" }, "after": { "is": "text" } },
+      "example": { "type": "updated" }
+    },
+    "ad": {
+      "use": "Place for one of the owner's ad codes. The owner pastes the code in Customize.",
+      "fields": { "slot": { "is": "number", "min": 1, "max": 3, "default": 1 } },
+      "example": { "type": "ad", "slot": 1 }
+    },
+    "heading": {
+      "use": "Heading. Level 1 exactly once per page, then 2 and 3.",
+      "fields": {
+        "text": { "is": "rich", "need": true },
+        "level": { "is": "number", "min": 1, "max": 4, "default": 2 },
+        "align": { "is": "align" },
+        "color": { "is": "color" },
+        "size": { "is": "size" }
+      },
+      "example": { "type": "heading", "level": 2, "text": "About these prices" }
+    },
+    "text": {
+      "use": "One paragraph.",
+      "fields": {
+        "text": { "is": "rich", "need": true },
+        "align": { "is": "align" },
+        "color": { "is": "color" },
+        "size": { "is": "size" }
+      },
+      "example": { "type": "text", "text": "Prices are <strong>averages</strong>. See the <a href=\"/full-menu/\">full menu</a>." }
+    },
+    "list": {
+      "use": "Bullets or numbers.",
+      "fields": { "items": { "is": "lines", "need": true }, "numbered": { "is": "yesno", "default": false } },
+      "example": { "type": "list", "items": ["Open late", "Drive-through"] }
+    },
+    "table": {
+      "use": "Facts such as opening hours. Never dishes with prices: use menu with view table.",
+      "fields": { "head": { "is": "lines" }, "rows": { "is": "rows", "need": true }, "caption": { "is": "rich" } },
+      "example": { "type": "table", "head": ["Day", "Hours"], "rows": [["Monday", "9 AM – 10 PM"]] }
+    },
+    "image": {
+      "use": "One photo from the Media Library.",
+      "fields": { "photo": { "is": "photo", "need": true }, "alt": { "is": "text" }, "caption": { "is": "rich" } },
+      "example": { "type": "image", "photo": 12, "alt": "Burger with fries" }
+    },
+    "buttons": {
+      "use": "One or more buttons.",
+      "fields": { "buttons": { "is": "buttons", "need": true, "about": "List of { text, link, outline }" }, "align": { "is": "align" } },
+      "example": { "type": "buttons", "buttons": [{ "text": "See all prices", "link": "/full-menu/" }] }
+    },
+    "columns": {
+      "use": "Two to four columns next to each other. They stack on phones.",
+      "fields": { "columns": { "is": "columns", "need": true, "about": "List of { width, box, blocks }. width is a percentage from 10 to 90, or left out. box puts the column in a box: white, or strong (white with a frame in the main colour). Use it for deals and info cards." }, "middle": { "is": "yesno", "default": false, "about": "Center the columns vertically" } },
+      "example": { "type": "columns", "middle": true, "columns": [{ "width": 66, "blocks": [{ "type": "heading", "text": "Happy hour" }] }, { "blocks": [{ "type": "buttons", "buttons": [{ "text": "See drinks", "link": "#menu-drinks" }] }] }] }
+    }
+  },
+  "price_in_text": "Write {price: Dish name} in any text, list, question or answer. Visitors see the live price. {price: Dish name, Large} shows one size.",
+  "rich": "Text may contain only <strong>, <em>, <br> and <a href>."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Crimson", "about": "Warm white, deep red, soft cards",
+  "color_primary": "#9e001f", "color_accent": "#005468", "color_bg": "#fff8f7", "color_card": "#ffffff", "color_soft": "#ffe9e8", "color_dark": "#3f2c2b", "color_text": "#281717", "color_muted": "#5c403f", "color_border": "#e5bdbb",
+  "font_heading": "alatsi", "font_body": "instrument-sans", "font_price": "jetbrains-mono", "heading_weight": "400", "heading_case": "none",
+  "radius": "16", "card_style": "plain", "button_shape": "round", "header_layout": "center-nav", "header_tone": "card", "footer_tone": "soft", "price_style": "plain", "photo_fit": "cover", "photo_edge": "full"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Golden", "about": "Cream, red and yellow, soft shadow",
+  "color_primary": "#b50303", "color_accent": "#7b5800", "color_bg": "#fffdf8", "color_card": "#ffffff", "color_soft": "#fff7ee", "color_dark": "#281715", "color_text": "#281715", "color_muted": "#5c403b", "color_border": "#e6d5ce",
+  "font_heading": "bricolage-grotesque", "font_body": "public-sans", "font_price": "bricolage-grotesque", "heading_weight": "800", "heading_case": "none",
+  "radius": "12", "card_style": "shadow", "button_shape": "round", "header_layout": "center-nav", "header_tone": "page", "footer_tone": "page", "price_style": "plain", "photo_fit": "contain", "photo_edge": "inset"
+}

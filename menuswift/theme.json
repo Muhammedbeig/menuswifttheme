@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "var(--msw-w)", "wideSize": "var(--msw-w)" },
+    "color": {
+      "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false,
+      "palette": [
+        { "slug": "primary", "name": "Main colour", "color": "var(--msw-primary)" },
+        { "slug": "accent", "name": "Second colour", "color": "var(--msw-accent)" },
+        { "slug": "ink", "name": "Text", "color": "var(--msw-text)" },
+        { "slug": "muted", "name": "Light text", "color": "var(--msw-muted)" },
+        { "slug": "page", "name": "Page background", "color": "var(--msw-bg)" },
+        { "slug": "card", "name": "Card background", "color": "var(--msw-card)" },
+        { "slug": "soft", "name": "Soft background", "color": "var(--msw-soft)" },
+        { "slug": "dark", "name": "Dark background", "color": "var(--msw-dark)" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "0.875rem" },
+        { "slug": "medium", "name": "Normal", "size": "1rem" },
+        { "slug": "large", "name": "Large", "size": "1.2rem" },
+        { "slug": "x-large", "name": "Very large", "size": "1.75rem" },
+        { "slug": "huge", "name": "Huge", "size": "clamp(2.1rem,1.3rem + 3vw,3.5rem)" }
+      ],
+      "fontFamilies": [
+        { "slug": "body", "name": "Text font", "fontFamily": "var(--msw-font)" },
+        { "slug": "heading", "name": "Heading font", "fontFamily": "var(--msw-head)" }
+      ]
+    }
+  },
+  "styles": { "spacing": { "blockGap": "1rem" } }
+}

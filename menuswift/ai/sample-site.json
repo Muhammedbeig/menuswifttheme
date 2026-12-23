@@ -1,0 +1,70 @@
+{
+  "about": "A complete small website, as tool calls in the right order. The restaurant and all facts are invented: never copy them. Photos are left out here; add them with get_upload_address and use their numbers.",
+  "calls": [
+    { "tool": "set_design", "with": { "design": "drive-in", "name": "Harbour blue", "values": { "color_primary": "#0b5cab", "color_accent": "#f2a900", "color_soft": "#eef4fa", "color_dark": "#0d2238", "font_heading": "bricolage-grotesque", "font_body": "inter", "heading_weight": "800", "radius": "16", "card_style": "outline", "header_layout": "left-nav", "header_tone": "card", "footer_tone": "dark" } } },
+    { "tool": "save_categories", "with": { "categories": [
+      { "name": "Fish", "icon": "fish", "description": "Fried or grilled", "position": 1 },
+      { "name": "Sides", "icon": "fries", "description": "Chips and salads", "position": 2 },
+      { "name": "Drinks", "icon": "drink", "description": "Cold drinks", "position": 3 }
+    ] } },
+    { "tool": "save_dishes", "with": { "dishes": [
+      { "name": "Cod and Chips", "category": "Fish", "price": "11.50", "calories": "920", "description": "Crispy cod with thick-cut chips and tartar sauce.", "badge": "Popular", "sizes": [{ "label": "Regular", "price": "11.50" }, { "label": "Large", "price": "14.00" }], "allergens": "Fish, wheat, egg", "position": 1 },
+      { "name": "Grilled Salmon", "category": "Fish", "price": "13.90", "calories": "540", "description": "Salmon fillet with lemon butter.", "allergens": "Fish, milk", "position": 2 },
+      { "name": "Garden Salad", "category": "Sides", "price": "4.80", "calories": "120", "description": "Leaves, tomato and cucumber.", "position": 3 },
+      { "name": "Homemade Lemonade", "category": "Drinks", "description": "Lemon, mint and ice.", "sizes": [{ "label": "Small", "price": "2.60", "calories": "110" }, { "label": "Large", "price": "3.60", "calories": "170" }], "position": 4 }
+    ] } },
+    { "tool": "save_page", "with": { "title": "Full menu", "address": "full-menu", "use_as": "full_menu", "blocks": [
+      { "type": "section", "blocks": [
+        { "type": "updated" },
+        { "type": "heading", "level": 1, "text": "Full menu with prices" },
+        { "type": "text", "text": "Every dish with its price and calories. Press a category or search for a dish." },
+        { "type": "search" },
+        { "type": "menu", "group": true, "count": true }
+      ] },
+      { "type": "section", "tone": "soft", "blocks": [
+        { "type": "heading", "text": "All prices in one table" },
+        { "type": "menu", "view": "table", "filters": false, "desc": false }
+      ] }
+    ] } },
+    { "tool": "save_page", "with": { "title": "Home", "address": "home", "use_as": "homepage", "blocks": [
+      { "type": "hero", "layout": "center", "blocks": [
+        { "type": "updated" },
+        { "type": "heading", "level": 1, "text": "Harbour Kitchen menu and prices" },
+        { "type": "text", "text": "Fresh fish, sides and drinks, with current prices for every size." },
+        { "type": "search", "label": "Quick look:", "quick": "Cod and Chips, Grilled Salmon" }
+      ] },
+      { "type": "section", "blocks": [
+        { "type": "heading", "text": "Browse by category" },
+        { "type": "categories", "columns": 3 }
+      ] },
+      { "type": "section", "tone": "soft", "blocks": [
+        { "type": "heading", "text": "Popular dishes" },
+        { "type": "menu", "source": "items", "dishes": ["Cod and Chips", "Grilled Salmon", "Homemade Lemonade"], "columns": 3, "filters": false }
+      ] },
+      { "type": "section", "tone": "brand", "blocks": [
+        { "type": "columns", "middle": true, "columns": [
+          { "width": 66, "blocks": [
+            { "type": "heading", "text": "Looking for something else?" },
+            { "type": "text", "text": "The full menu has every dish, with calories and allergens." }
+          ] },
+          { "blocks": [{ "type": "buttons", "buttons": [{ "text": "See the full menu", "link": "/full-menu/" }] }] }
+        ] }
+      ] },
+      { "type": "section", "narrow": true, "blocks": [
+        { "type": "heading", "text": "Opening hours" },
+        { "type": "table", "head": ["Day", "Hours"], "rows": [["Monday to Friday", "11 AM – 9 PM"], ["Saturday and Sunday", "10 AM – 10 PM"]] }
+      ] },
+      { "type": "section", "tone": "soft", "blocks": [
+        { "type": "heading", "text": "Questions" },
+        { "type": "faq", "columns": 2, "questions": [
+          { "question": "How much is Cod and Chips?", "answer": "A regular portion costs {price: Cod and Chips, Regular}, a large one {price: Cod and Chips, Large}." },
+          { "question": "What is the best price for a drink?", "answer": "A small lemonade costs {price: Homemade Lemonade}." }
+        ] }
+      ] }
+    ] } },
+    { "tool": "set_site", "with": { "settings": { "site_name": "Harbour Kitchen Menu", "tagline": "Menu and prices", "currency": "£", "currency_after": false, "decimal": ".", "language": "en", "footer_text": "Prices are checked every month. Your local restaurant may charge a little more or less." } } },
+    { "tool": "set_links", "with": { "place": "main", "links": [{ "page": "Home" }, { "page": "Full menu", "links": [{ "category": "Fish" }, { "category": "Drinks" }] }] } },
+    { "tool": "set_links", "with": { "place": "footer", "links": [{ "page": "Full menu" }] } },
+    { "tool": "check_pages", "with": {} }
+  ]
+}

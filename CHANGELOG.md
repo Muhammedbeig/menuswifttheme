@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.2.0
+- Contact form block, without a plugin. Messages are emailed and kept under Messages in the admin.
+- Text and lists use the same width as tables and cards.
+
+## 1.1.0
+- Connect AI: Claude and similar apps can build and update the site through the theme's own MCP connection. Pages wait for the owner's OK.
+- Pages made by an AI can only contain blocks that the owner can edit. A list shows pages with custom code or typed prices.
+- Live prices in text: `{price: Dish name}`.
+- Links to pages that are not live are hidden from visitors.
+- Columns can be shown as boxes. Sections can have a name for links.
+- Price tables show prices first, so phones show them without swiping.
+- Fixed: text colours other than the light one had no effect on paragraphs and headings.
+- Rules, block list and a complete sample website are inside the theme.
+
+## 1.0.0
+- First version.

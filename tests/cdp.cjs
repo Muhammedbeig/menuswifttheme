@@ -1,0 +1,10 @@
+const {spawn}=require('child_process'),fs=require('fs'),path=require('path');const slp=t=>new Promise(r=>setTimeout(r,t));
+exports.slp=slp;exports.open=async(port,name,headless)=>{const exe=['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',process.env.LOCALAPPDATA+'/Google/Chrome/Application/chrome.exe'].find(fs.existsSync);
+const ch=spawn(exe,['--remote-debugging-port='+port,'--user-data-dir='+path.join(__dirname,'prof_'+name),'--no-first-run','--no-default-browser-check','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--window-size=600,950',...(headless?['--headless=new']:[]),'about:blank'],{stdio:'ignore'});
+let t;for(let i=0;i<60&&!t;i++){await slp(200);try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page')}catch{}}
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const P={},H={};ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id){P[d.id]?.(d.result||d);delete P[d.id]}else H[d.method]?.(d.params)};
+const c=(method,params={})=>new Promise(r=>{P[++id]=r;ws.send(JSON.stringify({id,method,params}))});
+const ev=async e=>{const r=await c('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||'eval');return r.result?.value};
+const size=(w,h,m)=>c('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:!!m});
+const go=async u=>{await c('Page.enable');await c('Page.navigate',{url:u});for(let i=0;i<50;i++){await slp(300);try{if(await ev(`document.readyState==='complete'&&location.href!=='about:blank'`))break}catch{}}};
+const close=async()=>{await Promise.race([c('Browser.close'),slp(1500)]);ch.kill()};return{c,ev,size,go,close,H}};
