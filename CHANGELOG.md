@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1
+- Category tiles show only the lowest price after "From" when a dish has a price range.
+
 ## 1.2.0
 - Contact form block, without a plugin. Messages are emailed and kept under Messages in the admin.
 - Text and lists use the same width as tables and cards.

@@ -152,7 +152,7 @@ function msw_block_categories( $a ) {
 		$pic   = 'photo' === $look ? wp_get_attachment_image( absint( get_term_meta( $t->term_id, 'msw_photo', true ) ), 'msw-card', false, array( 'sizes' => '(min-width:900px) 300px, 46vw' ) ) : '';
 		$html .= '<a class="msw-tile" href="' . esc_url( $url ) . '"' . ( $page ? '' : ' data-section="' . esc_attr( $t->slug ) . '"' ) . '>' . ( $pic ? $pic : msw_icon( (string) get_term_meta( $t->term_id, 'msw_icon', true ) ) )
 			. '<strong>' . esc_html( $t->name ) . '</strong>'
-			. ( isset( $from[ $t->term_id ] ) ? '<span class="msw-from">' . esc_html( msw_word( 'from' ) . ' ' . msw_price( $from[ $t->term_id ][1] ) ) . '</span>' : '' )
+			. ( isset( $from[ $t->term_id ] ) ? '<span class="msw-from">' . esc_html( msw_word( 'from' ) . ' ' . msw_price( preg_replace( '/(?<=\d)\s*(?:[–—-]|\+).*$/u', '', $from[ $t->term_id ][1] ) ) ) . '</span>' : '' )
 			. ( $a['text'] && $t->description ? '<small>' . esc_html( $t->description ) . '</small>' : '' ) . '</a>';
 	}
 	return $html ? '<nav ' . msw_wrap( $a, 'msw-tiles msw-tiles-' . $look . ' msw-g' . max( 2, min( 6, (int) $a['columns'] ) ) ) . ' aria-label="' . esc_attr( msw_word( 'menu' ) ) . '">' . $html . '</nav>' : msw_empty( 'Add your first category under Menu Items → Menu Categories.' );
