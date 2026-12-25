@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2
+- A category tile always jumps to the title of its own section, also for the category with the most dishes.
+
 ## 1.2.1
 - Category tiles show only the lowest price after "From" when a dish has a price range.
 

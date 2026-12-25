@@ -59,7 +59,8 @@ $$('.msw-search').forEach((form) => {
 });
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-find],a[data-section]');
-  if (a && go(a.dataset.section || '', a.dataset.find || '')) e.preventDefault();
+  const own = a?.dataset.section && a.pathname === location.pathname && a.hash && document.getElementById(a.hash.slice(1)); // the category has its own section: a normal jump
+  if (a && !own && go(a.dataset.section || '', a.dataset.find || '')) e.preventDefault();
   const b = e.target.closest('[data-more]');
   if (b) details(b);
 });
