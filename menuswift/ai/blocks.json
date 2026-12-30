@@ -4,13 +4,14 @@
     "tone": ["page", "soft", "card", "brand", "accent", "dark"],
     "color": ["primary", "accent", "ink", "muted", "page", "card", "soft", "dark"],
     "size": ["small", "medium", "large", "x-large", "huge"],
-    "align": ["left", "center", "right"]
+    "align": ["left", "center", "right"],
+    "textalign": ["left", "center", "right", "justify"]
   },
   "blocks": {
     "hero": {
       "use": "First thing on a homepage. Put updated, one heading with level 1, text and search inside. Only once per page.",
       "fields": {
-        "layout": { "is": ["split", "center", "card"], "default": "split", "about": "split = text left and photo right, center = centered text, card = text in a box" },
+        "layout": { "is": ["split", "center", "card", "plain"], "default": "split", "about": "split = text left and photo right, center = centered text, card = text in a box, plain = only text over the full width, no photo" },
         "tone": { "is": "tone", "default": "soft" },
         "photo": { "is": "photo", "about": "Photo number. Only shown with layout split." },
         "dish": { "is": "dish", "about": "Dish shown under the photo with its live price. Its photo is used when photo is empty." },
@@ -53,7 +54,7 @@
     "categories": {
       "use": "Tiles that link to the categories, with an icon or photo and the lowest price.",
       "fields": {
-        "look": { "is": ["icon", "photo"], "default": "icon" },
+        "look": { "is": ["icon", "photo", "tabs"], "default": "icon", "about": "tabs = only the names, as small buttons in a row" },
         "columns": { "is": "number", "min": 2, "max": 6, "default": 4 },
         "categories": { "is": "categories", "about": "Empty = all" },
         "price": { "is": "yesno", "default": true },
@@ -113,7 +114,7 @@
       "use": "One paragraph.",
       "fields": {
         "text": { "is": "rich", "need": true },
-        "align": { "is": "align" },
+        "align": { "is": "textalign" },
         "color": { "is": "color" },
         "size": { "is": "size" }
       },

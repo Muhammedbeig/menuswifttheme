@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+- Category tiles can be shown as simple tabs: only the names, in a row.
+- New layout for the top of a page: only text and buttons over the full width.
+- Text can be justified.
+
 ## 1.2.2
 - A category tile always jumps to the title of its own section, also for the category with the most dishes.
 

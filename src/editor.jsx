@@ -49,7 +49,7 @@ registerBlockType('msw/hero', {
     const inner = useInnerBlocksProps({ className: 'msw-hero-main' }, { template: [['msw/updated'], ['core/heading', { level: 1, placeholder: 'Main heading, for example: Burger menu with prices' }], ['core/paragraph', { placeholder: 'One or two sentences about this page' }], ['msw/search']] });
     const open = ({ open: o }) => <Button variant="secondary" onClick={o}>{url ? 'Change photo' : 'Choose photo'}</Button>;
     return <Fragment><Settings>
-      <Pick a={a} set={set} k="layout" label="Layout" list={[['split', 'Text left, photo right'], ['center', 'Centered text'], ['card', 'Text in a box']]} />
+      <Pick a={a} set={set} k="layout" label="Layout" list={[['split', 'Text left, photo right'], ['center', 'Centered text'], ['card', 'Text in a box'], ['plain', 'Only text, full width']]} />
       <Pick a={a} set={set} k="tone" label="Background" list={TONES} />
       {side && <Fragment>
         <MediaUploadCheck><MediaUpload allowedTypes={['image']} value={a.imageId} onSelect={(m) => set({ imageId: m.id, imageUrl: '' })} render={open} /></MediaUploadCheck>
@@ -101,7 +101,7 @@ simple('msw/menu', ({ a, set }) => <Fragment>
 </Fragment>);
 
 simple('msw/categories', ({ a, set }) => <Settings>
-  <Pick a={a} set={set} k="look" label="Look" list={[['icon', 'Icon'], ['photo', 'Photo']]} />
+  <Pick a={a} set={set} k="look" label="Look" list={[['icon', 'Icon'], ['photo', 'Photo'], ['tabs', 'Simple tabs, only names']]} />
   <Num a={a} set={set} k="columns" label="Columns on computers" min={2} max={6} />
   <Names a={a} set={set} k="sections" label="Only these categories (empty = all)" list={sections} />
   <Yes a={a} set={set} k="price" label="Lowest price" />

@@ -122,6 +122,7 @@ li:is(:hover,:focus-within)>.sub-menu{visibility:visible;opacity:1}
 .msw-h-center .msw-hero-main>p,.msw-h-center .msw-search{margin-inline:auto}
 .msw-h-center :is(.msw-quick,.wp-block-buttons,.msw-updated){justify-content:center}
 .msw-h-card{background:none!important}
+.msw-h-plain .msw-hero-main>p:not(.msw-updated){max-width:none}
 .msw-h-card .msw-hero-main{padding:clamp(20px,4vw,48px);border-radius:var(--msw-r);background:var(--msw-card)}
 .msw-h-card.msw-t-soft .msw-hero-main{background:var(--msw-soft)}
 .msw-h-card:is(.msw-t-brand,.msw-t-accent,.msw-t-dark) .msw-hero-main{background:var(--back)}
@@ -148,7 +149,9 @@ li:is(:hover,:focus-within)>.sub-menu{visibility:visible;opacity:1}
 .wp-block-group.has-background,.wp-block-column.has-background{padding:24px;border-radius:var(--msw-r)}
 .msw-meta{color:var(--msw-muted);font-size:.85rem}
 
+.has-text-align-justify{text-align:justify;hyphens:auto}
 /* Category tiles */
+.msw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}
 .msw-tiles{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:20px}
 .msw-tile{display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px 10px;padding:16px;border:1px solid var(--msw-border);border-radius:var(--msw-r);background:var(--msw-card);color:var(--msw-text);line-height:1.35;text-decoration:none}
 .msw-tile:hover{border-color:var(--msw-primary)}

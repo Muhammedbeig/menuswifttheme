@@ -78,7 +78,7 @@ function msw_block_section( $a, $content ) {
 }
 
 function msw_block_hero( $a, $content ) {
-	$layout = in_array( $a['layout'], array( 'split', 'center', 'card' ), true ) ? $a['layout'] : 'split';
+	$layout = in_array( $a['layout'], array( 'split', 'center', 'card', 'plain' ), true ) ? $a['layout'] : 'split';
 	$side   = '';
 	if ( 'split' === $layout ) {
 		$post = $a['item'] ? get_post( (int) $a['item'] ) : null;
@@ -131,9 +131,10 @@ function msw_block_faq( $a, $content ) {
 }
 
 function msw_block_categories( $a ) {
-	$look  = 'photo' === $a['look'] ? 'photo' : 'icon';
+	$look  = in_array( $a['look'], array( 'photo', 'tabs' ), true ) ? $a['look'] : 'icon';
+	$tabs  = 'tabs' === $look; // Only the names, as small buttons in a row.
 	$from  = array();
-	$items = $a['price'] ? msw_items() : array();
+	$items = $a['price'] && ! $tabs ? msw_items() : array();
 	foreach ( $items as $i ) {
 		$p = msw_number( msw_item_price( $i['d'] ) );
 		foreach ( (array) get_the_terms( $i['id'], 'menu_section' ) as $t ) {
@@ -149,13 +150,17 @@ function msw_block_categories( $a ) {
 		}
 		$page  = absint( get_term_meta( $t->term_id, 'msw_page', true ) );
 		$url   = $page && 'publish' === get_post_status( $page ) && get_queried_object_id() !== $page ? get_permalink( $page ) : msw_menu_url() . '#menu-' . $t->slug;
+		if ( $tabs ) {
+			$html .= '<a class="msw-chip" href="' . esc_url( $url ) . '">' . esc_html( $t->name ) . '</a>';
+			continue;
+		}
 		$pic   = 'photo' === $look ? wp_get_attachment_image( absint( get_term_meta( $t->term_id, 'msw_photo', true ) ), 'msw-card', false, array( 'sizes' => '(min-width:900px) 300px, 46vw' ) ) : '';
 		$html .= '<a class="msw-tile" href="' . esc_url( $url ) . '"' . ( $page ? '' : ' data-section="' . esc_attr( $t->slug ) . '"' ) . '>' . ( $pic ? $pic : msw_icon( (string) get_term_meta( $t->term_id, 'msw_icon', true ) ) )
 			. '<strong>' . esc_html( $t->name ) . '</strong>'
 			. ( isset( $from[ $t->term_id ] ) ? '<span class="msw-from">' . esc_html( msw_word( 'from' ) . ' ' . msw_price( preg_replace( '/(?<=\d)\s*(?:[–—-]|\+).*$/u', '', $from[ $t->term_id ][1] ) ) ) . '</span>' : '' )
 			. ( $a['text'] && $t->description ? '<small>' . esc_html( $t->description ) . '</small>' : '' ) . '</a>';
 	}
-	return $html ? '<nav ' . msw_wrap( $a, 'msw-tiles msw-tiles-' . $look . ' msw-g' . max( 2, min( 6, (int) $a['columns'] ) ) ) . ' aria-label="' . esc_attr( msw_word( 'menu' ) ) . '">' . $html . '</nav>' : msw_empty( 'Add your first category under Menu Items → Menu Categories.' );
+	return $html ? '<nav ' . msw_wrap( $a, $tabs ? 'msw-tabs' : 'msw-tiles msw-tiles-' . $look . ' msw-g' . max( 2, min( 6, (int) $a['columns'] ) ) ) . ' aria-label="' . esc_attr( msw_word( 'menu' ) ) . '">' . $html . '</nav>' : msw_empty( 'Add your first category under Menu Items → Menu Categories.' );
 }
 
 function msw_empty( $text ) {

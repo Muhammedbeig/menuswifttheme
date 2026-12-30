@@ -33,7 +33,9 @@ You are building or updating a restaurant menu website for a person **without te
 |---|---|
 | Top with photo | `hero` with layout `split` |
 | Top with centered text, or text in a box | `hero` with layout `center` or `card` |
+| Top with only text and buttons, no photo | `hero` with layout `plain` |
 | Category tiles or icons | `categories` |
+| Simple row of category names | `categories` with look `tabs` |
 | Cards, filter buttons, sorting | `menu` with `filters`, `sort`, `count` |
 | "Popular", "Deals", "New" | `menu` with `source: "items"` and `dishes` |
 | Price table, sizes next to each other | `menu` with `view: "table"` |

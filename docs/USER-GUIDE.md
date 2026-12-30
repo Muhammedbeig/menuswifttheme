@@ -31,7 +31,7 @@ No code needed. Everything is in the WordPress admin.
 | Top of page (hero) | Main heading, search box and big photo |
 | Section | A band with its own background colour |
 | Menu items | Dishes as cards, a compact list or a price table |
-| Category tiles | Links to your categories |
+| Category tiles | Links to your categories: icons, photos or simple tabs |
 | Menu search box | Visitors type a dish and see the price |
 | Questions and answers | Questions that open when pressed |
 | Contact form | Visitors write to you |
