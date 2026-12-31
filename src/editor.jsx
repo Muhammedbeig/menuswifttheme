@@ -90,8 +90,9 @@ simple('msw/menu', ({ a, set }) => <Fragment>
     <Pick a={a} set={set} k="view" label="Show as" list={[['cards', 'Cards'], ['list', 'Compact list'], ['table', 'Price table']]} />
     {a.view !== 'table' && <Num a={a} set={set} k="columns" label="Columns on computers" min={1} max={5} />}
     <Yes a={a} set={set} k="group" label="Heading for each category" />
+    {a.view === 'table' && !a.group && <Yes a={a} set={set} k="titles" label="Title row for each category" />}
     <Yes a={a} set={set} k="filters" label="Category buttons" />
-    {!a.group && <Yes a={a} set={set} k="sort" label="Sort menu" />}
+    {!a.group && !(a.titles && a.view === 'table') && <Yes a={a} set={set} k="sort" label="Sort menu" />}
     <Yes a={a} set={set} k="count" label="Number of items" />
     {a.view !== 'table' && <Yes a={a} set={set} k="photos" label="Photos" />}
     <Yes a={a} set={set} k="desc" label="Descriptions" />

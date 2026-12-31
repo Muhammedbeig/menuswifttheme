@@ -16,7 +16,7 @@ $('.msw-nav')?.addEventListener('click', (e) => {
 
 /* Menus: filter, search and sort */
 const menus = $$('.msw-menu').map((el) => {
-  const rows = $$('.msw-card,tbody tr', el).map((row, i) => ({ row, i, s: row.dataset.s, p: +row.dataset.p, name: $('.msw-name', row).textContent, text: null }));
+  const rows = $$('.msw-card,tr[data-p]', el).map((row, i) => ({ row, i, s: row.dataset.s, p: +row.dataset.p, name: $('.msw-name', row).textContent, text: null }));
   const state = { f: '', q: '' };
   const count = $('.msw-count', el);
   const show = () => {
@@ -29,7 +29,7 @@ const menus = $$('.msw-menu').map((el) => {
       if (on) n++;
     }
     $$('.msw-chip[data-f]', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === state.f));
-    $$('.msw-group', el).forEach((g) => { g.hidden = !$('.msw-card:not([hidden]),tbody tr:not([hidden])', g); });
+    $$('.msw-group,tbody', el).forEach((g) => { g.hidden = !$('.msw-card:not([hidden]),tr[data-p]:not([hidden])', g); });
     $('.msw-none', el).hidden = n > 0;
     if (count) count.textContent = count.dataset.t.replace('{x}', n).replace('{y}', rows.length);
     return n;

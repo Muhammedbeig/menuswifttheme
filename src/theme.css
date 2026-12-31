@@ -224,6 +224,14 @@ li:is(:hover,:focus-within)>.sub-menu{visibility:visible;opacity:1}
 .msw-table small{display:block;color:var(--msw-muted);font-weight:400}
 .msw-table .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .msw-table b{color:var(--msw-primary)}
+.msw-table .msw-title th{background:var(--msw-primary);color:var(--msw-on-primary);font-size:1.02rem;font-weight:700}
+@media (max-width:639px){
+.msw-titled .msw-cat{display:none}
+.msw-titled :is(th,td){padding:12px 10px}
+.msw-titled tbody th{min-width:0;overflow-wrap:anywhere}
+.msw-titled tr>:first-child{padding-left:14px}
+.msw-titled tr>.n:nth-last-child(2){padding-right:14px}
+}
 
 /* Questions */
 .msw-faq{display:grid;gap:12px;margin-block:20px}

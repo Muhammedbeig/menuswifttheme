@@ -39,6 +39,7 @@ You are building or updating a restaurant menu website for a person **without te
 | Cards, filter buttons, sorting | `menu` with `filters`, `sort`, `count` |
 | "Popular", "Deals", "New" | `menu` with `source: "items"` and `dishes` |
 | Price table, sizes next to each other | `menu` with `view: "table"` |
+| The whole menu in one table, with a title row for each category | `menu` with `view: "table"` and `titles` |
 | Coloured banner | `section` with tone `brand`, `accent` or `dark`, with `columns` and `buttons` inside |
 | Questions | `faq` |
 | Contact form | `form`. The owner sets the email address in Customize; tell them to send a test message |

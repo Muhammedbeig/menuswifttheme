@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1
+- A price table can show a title row above the items of each category. On phones it then fits without swiping.
+
 ## 1.3.0
 - Category tiles can be shown as simple tabs: only the names, in a row.
 - New layout for the top of a page: only text and buttons over the full width.

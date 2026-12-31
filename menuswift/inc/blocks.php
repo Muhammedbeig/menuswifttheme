@@ -23,7 +23,7 @@ add_action( 'init', function () {
 	$blocks = array(
 		'hero'       => array( 'Top of page (hero)', 'cover-image', 'Main heading, search box and a big photo.', array( 'layout' => $s( 'split' ), 'tone' => $s( 'soft' ), 'imageId' => $n( 0 ), 'imageUrl' => $s( '' ), 'item' => $n( 0 ), 'badge' => $s( '' ) ) ),
 		'section'    => array( 'Section', 'align-wide', 'A band across the page with its own background.', array( 'tone' => $s( 'page' ), 'space' => $s( 'normal' ), 'narrow' => $b( false ) ) ),
-		'menu'       => array( 'Menu items', 'food', 'Your menu items as cards, a list or a price table.', array( 'view' => $s( 'cards' ), 'source' => $s( 'all' ), 'sections' => $list, 'ids' => $list, 'columns' => $n( 3 ), 'limit' => $n( 0 ), 'group' => $b( false ), 'filters' => $b( true ), 'sort' => $b( false ), 'count' => $b( false ), 'photos' => $b( true ), 'desc' => $b( true ), 'sizes' => $b( true ), 'ads' => $b( true ) ) ),
+		'menu'       => array( 'Menu items', 'food', 'Your menu items as cards, a list or a price table.', array( 'view' => $s( 'cards' ), 'source' => $s( 'all' ), 'sections' => $list, 'ids' => $list, 'columns' => $n( 3 ), 'limit' => $n( 0 ), 'group' => $b( false ), 'titles' => $b( false ), 'filters' => $b( true ), 'sort' => $b( false ), 'count' => $b( false ), 'photos' => $b( true ), 'desc' => $b( true ), 'sizes' => $b( true ), 'ads' => $b( true ) ) ),
 		'categories' => array( 'Category tiles', 'grid-view', 'Links to your menu categories.', array( 'look' => $s( 'icon' ), 'columns' => $n( 4 ), 'sections' => $list, 'price' => $b( true ), 'text' => $b( true ) ) ),
 		'search'     => array( 'Menu search box', 'search', 'Visitors type a dish and see its price.', array( 'placeholder' => $s( '' ), 'button' => $s( '' ), 'label' => $s( '' ), 'quick' => $s( '' ) ) ),
 		'faq'        => array( 'Questions and answers', 'editor-help', 'Questions that open when pressed. Also prepared for Google.', array( 'columns' => $n( 2 ) ) ),
@@ -214,14 +214,36 @@ function msw_table( $items, $a ) {
 		return '' !== $i['d']['price'];
 	} );
 	$cat   = ! $a['group'] && count( $secs ) > 1;
-	$h     = '<div class="msw-table' . ( count( $items ) > 24 ? ' msw-tall' : '' ) . '" tabindex="0"><table><thead><tr><th>' . esc_html( msw_word( 'item' ) ) . '</th>' . ( $price ? '<th class="n">' . esc_html( msw_word( 'price' ) ) . '</th>' : '' );
+	$parts = array( $items );
+	if ( $a['titles'] && $cat ) { // One table with a title row above the items of each category.
+		$parts = array_fill_keys( array_map( function ( $t ) {
+			return $t->term_id;
+		}, msw_sections() ), array() ) + array( 0 => array() );
+		foreach ( $items as $i ) {
+			$parts[ $i['section'] ? $i['section']->term_id : 0 ][] = $i;
+		}
+		$parts = array_filter( $parts );
+	}
+	$titles = count( $parts ) > 1;
+	$h      = '<div class="msw-table' . ( count( $items ) > 24 ? ' msw-tall' : '' ) . ( $titles ? ' msw-titled' : '' ) . '" tabindex="0"><table><thead><tr><th>' . esc_html( msw_word( 'item' ) ) . '</th>' . ( $price ? '<th class="n">' . esc_html( msw_word( 'price' ) ) . '</th>' : '' );
 	foreach ( $cols as $c ) {
 		$h .= '<th class="n">' . esc_html( $c ) . '</th>';
 	}
 	// Prices come first, so that phones show them without swiping.
-	$h .= ( $cals ? '<th class="n">' . esc_html( msw_word( 'calories' ) ) . '</th>' : '' ) . ( $cat ? '<th>' . esc_html( msw_word( 'category' ) ) . '</th>' : '' ) . '</tr></thead><tbody>';
-	foreach ( $items as $i ) {
-		$d  = $i['d'];
+	$h .= ( $cals ? '<th class="n">' . esc_html( msw_word( 'calories' ) ) . '</th>' : '' ) . ( $cat ? '<th class="msw-cat">' . esc_html( msw_word( 'category' ) ) . '</th>' : '' ) . '</tr></thead><tbody>';
+	$wide = 1 + (int) $price + count( $cols ) + (int) $cals + (int) $cat;
+	$all  = array();
+	foreach ( $parts as $part ) {
+		$all = array_merge( $all, $part );
+	}
+	$last = null;
+	foreach ( $all as $i ) {
+		$d   = $i['d'];
+		$now = $i['section'] ? $i['section']->term_id : 0;
+		if ( $titles && $now !== $last ) {
+			$h   .= ( null === $last ? '' : '</tbody><tbody>' ) . ( $now ? '<tr class="msw-title"><th scope="rowgroup" colspan="' . $wide . '">' . esc_html( $i['section']->name ) . '</th></tr>' : '' );
+			$last = $now;
+		}
 		$h .= '<tr data-s="' . esc_attr( $i['section'] ? $i['section']->slug : '' ) . '" data-p="' . esc_attr( (string) msw_number( msw_item_price( $d ) ) ) . '"><th scope="row"><span class="msw-name">' . esc_html( $i['name'] ) . '</span>' . ( $d['badge'] ? ' <span class="msw-badge msw-b-' . esc_attr( $d['tone'] ) . '">' . esc_html( $d['badge'] ) . '</span>' : '' ) . ( $a['desc'] && $d['desc'] ? '<small>' . esc_html( $d['desc'] ) . '</small>' : '' );
 		if ( $under && $d['sizes'] ) {
 			$h .= '<small>' . esc_html( implode( ' • ', array_map( function ( $z ) {
@@ -237,7 +259,7 @@ function msw_table( $items, $a ) {
 			}
 			$h .= '<td class="n">' . esc_html( msw_price( $v ) ?: '–' ) . '</td>';
 		}
-		$h .= ( $cals ? '<td class="n">' . esc_html( msw_cal( $d['cal'] ) ) . '</td>' : '' ) . ( $cat ? '<td>' . esc_html( $i['section'] ? $i['section']->name : '' ) . '</td>' : '' ) . '</tr>';
+		$h .= ( $cals ? '<td class="n">' . esc_html( msw_cal( $d['cal'] ) ) . '</td>' : '' ) . ( $cat ? '<td class="msw-cat">' . esc_html( $i['section'] ? $i['section']->name : '' ) . '</td>' : '' ) . '</tr>';
 	}
 	return $h . '</tbody></table></div>';
 }
@@ -271,7 +293,7 @@ function msw_block_menu( $a ) {
 	if ( $a['count'] ) {
 		$bar .= '<p class="msw-count" data-t="' . esc_attr( msw_word( 'count' ) ) . '">' . esc_html( strtr( msw_word( 'count' ), array( '{x}' => count( $items ), '{y}' => count( $items ) ) ) ) . '</p>';
 	}
-	if ( $a['sort'] && ! $a['group'] ) {
+	if ( $a['sort'] && ! $a['group'] && ! ( $a['titles'] && 'table' === $view ) ) {
 		$bar .= '<label class="msw-sort">' . esc_html( msw_word( 'sort' ) ) . ' <select>';
 		foreach ( array( '' => 'featured', 'low' => 'low', 'high' => 'high', 'name' => 'name' ) as $v => $w ) {
 			$bar .= '<option value="' . $v . '">' . esc_html( msw_word( $w ) ) . '</option>';
