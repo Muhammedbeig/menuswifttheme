@@ -90,6 +90,36 @@
       },
       "example": { "type": "form", "topics": "Wrong price, Missing item, Something else" }
     },
+    "calc": {
+      "use": "Meal calculator. Visitors add dishes and see the total price, calories and nutrition facts. Uses the price, calories and nutrition of each dish; for a dish with sizes, the first size.",
+      "fields": {
+        "source": { "is": ["all", "sections", "items"], "default": "all" },
+        "categories": { "is": "categories" },
+        "dishes": { "is": "dishes" },
+        "filters": { "is": "yesno", "default": true },
+        "lowFact": { "is": "text", "about": "Name of a nutrition fact, for example Carbs. Shows lowText while the total is below lowLimit." },
+        "lowLimit": { "is": "number", "min": 0, "max": 100000, "default": 0 },
+        "lowText": { "is": "text" },
+        "highFact": { "is": "text", "about": "For example Sodium. Shows highText when the total is above highLimit." },
+        "highLimit": { "is": "number", "min": 0, "max": 100000, "default": 0 },
+        "highText": { "is": "text" }
+      },
+      "example": { "type": "calc", "highFact": "Sodium", "highLimit": 2300, "highText": "Over 2,300 mg sodium" }
+    },
+    "group": {
+      "use": "Group order calculator. Visitors enter the number of guests and see packages, total and cost per person.",
+      "fields": {
+        "packages": { "is": "lines", "need": true, "about": "One text per package: Type | Package | Guests | Price | extra | extra. Small packages first." },
+        "extras": { "is": "text", "about": "Names of the extras after the price, separated by commas" },
+        "min": { "is": "number", "min": 1, "max": 10000, "default": 10 },
+        "max": { "is": "number", "min": 1, "max": 10000, "default": 200 },
+        "start": { "is": "number", "min": 1, "max": 10000, "default": 25 },
+        "addName": { "is": "text", "about": "Something visitors can add, for example Gallon drinks" },
+        "addPrice": { "is": "text" },
+        "addGuests": { "is": "number", "min": 1, "max": 1000, "default": 10, "about": "One for this many guests" }
+      },
+      "example": { "type": "group", "packages": ["Tenders | 50 pieces | 10 | 149.99 | 1", "Tenders | 100 pieces | 25 | 349.99 | 2"], "extras": "Side pans", "addName": "Gallon drinks", "addPrice": "8.99" }
+    },
     "updated": {
       "use": "Date of the last change, by itself.",
       "fields": { "text": { "is": "text" }, "after": { "is": "text" } },

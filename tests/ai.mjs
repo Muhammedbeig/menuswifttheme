@@ -102,6 +102,10 @@ no('script link', inSection({ type: 'buttons', buttons: [{ text: 'x', link: 'jav
 const nice = await tool('save_page', { title: 'Boxes', blocks: [{ type: 'section', anchor: 'deals', blocks: [{ type: 'text', text: 'Red text', color: 'primary' }, { type: 'text', text: 'Is the 4 for £4 deal back? Ask for Cod and Chips.' }, { type: 'columns', columns: [{ box: 'white', blocks: [{ type: 'text', text: 'A' }] }, { box: 'strong', blocks: [{ type: 'text', text: 'B' }] }] }] }] });
 const boxes = await (await visit(nice.data.preview)).text();
 ok('boxes, anchor and deal name', !nice.bad && boxes.includes('id="deals"') && boxes.includes('is-style-msw-strong') && !(await tool('get_page', { page: nice.data.page })).text.includes('"other"'), nice.text);
+const calc = await tool('save_page', { title: 'Calculators', blocks: [{ type: 'section', blocks: [{ type: 'calc', highFact: 'Protein', highLimit: 20, highText: 'Much protein' }, { type: 'group', packages: ['Fish | Small box | 10 | 99.50 | 1', 'Fish | Big box | 25 | 220 | 2'], extras: 'Trays', addName: 'Drinks', addPrice: '8.99' }] }] });
+const calcs = await (await visit(calc.data.preview)).text();
+ok('calculators', !calc.bad && calcs.includes('msw-calc-items') && calcs.includes('msw-groupcalc') && !(await tool('get_page', { page: calc.data.page })).text.includes('"other"'), calc.text);
+ok('refuses a broken package', (await tool('save_page', { title: 'Bad package', ...inSection({ type: 'group', packages: ['Fish | Box'] }) })).text.includes('must look like'));
 ok('refuses ad code', (await tool('set_site', { settings: { ad_head: '<script>1</script>' } })).text.includes('only be pasted by the owner'));
 const fee = await tool('save_page', { title: 'Fee', only_check: true, ...inSection({ type: 'text', text: 'Delivery costs £2.50.' }) });
 ok('delivery fee is only a tip', !fee.bad && fee.data.tips.length === 1, fee.text);

@@ -35,6 +35,8 @@ No code needed. Everything is in the WordPress admin.
 | Menu search box | Visitors type a dish and see the price |
 | Questions and answers | Questions that open when pressed |
 | Contact form | Visitors write to you |
+| Meal calculator | Visitors put dishes together and see price, calories and nutrition. It uses the nutrition facts of your menu items |
+| Group order calculator | Visitors enter the number of guests and see packages and the cost per person. You type one package per line |
 | Updated date | Shows when the page was last changed |
 | Ad | Shows one of your ad codes |
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+- New block Meal calculator: visitors put dishes together and see the total price, calories and nutrition.
+- New block Group order calculator: packages, total and cost per person for a number of guests.
+
 ## 1.3.1
 - A price table can show a title row above the items of each category. On phones it then fits without swiping.
 

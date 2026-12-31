@@ -94,3 +94,57 @@ function details(button) {
   pop.scrollTop = 0;
 }
 pop?.addEventListener('click', (e) => { if (e.target === pop || e.target.closest('.msw-x')) pop.close(); });
+/* Calculators: a meal, or an order for a group */
+$$('.msw-calc').forEach((el) => {
+  const [sign, after, dot] = JSON.parse(el.dataset.m);
+  const num = (n, d = 0) => { const [a, b] = n.toFixed(d).split('.'); return a.replace(/\B(?=(\d{3})+$)/g, dot === ',' ? '.' : ',') + (b ? dot + b : ''); };
+  const money = (n) => (after ? num(n, 2) + '\u00A0' + sign : sign + num(n, 2));
+  const out = $$('dd', el);
+  if (el.dataset.g) {
+    const [kinds, extra] = JSON.parse(el.dataset.g);
+    const form = $('form', el), f = form.elements;
+    const run = () => {
+      const guests = Math.min(+f.guests.max, Math.max(+f.guests.min, parseInt(f.guests.value, 10) || 0));
+      const packs = [...kinds[f.kind.value]].sort((a, b) => a[1] - b[1]), big = packs.at(-1), use = new Map();
+      // The biggest package as often as it is full, then the smallest one that covers the rest.
+      const full = Math.floor(guests / big[1]), rest = guests - full * big[1];
+      if (full) use.set(big, full);
+      if (rest) { const p = packs.find((x) => x[1] >= rest); use.set(p, (use.get(p) || 0) + 1); }
+      const all = [...use], food = all.reduce((s, [p, n]) => s + p[2] * n, 0);
+      const more = f.add?.checked ? Math.ceil(guests / extra[1]) : 0, total = food + more * (extra[0] || 0);
+      const text = [all.map(([p, n]) => (n > 1 ? n + ' × ' : '') + p[0]).join(' + '), money(food)];
+      if (extra.length) text.push(more + ' (' + money(more * extra[0]) + ')');
+      text.push(money(total), money(total / guests));
+      const at = text.length;
+      out.forEach((d, i) => {
+        const x = i < at ? null : all.map(([p, n]) => [p[i - at + 3] ?? '', n]);
+        d.textContent = !x ? text[i] : x.every(([v]) => v !== '' && !isNaN(v)) ? num(x.reduce((s, [v, n]) => s + v * n, 0)) : x[0][0] || '–';
+      });
+    };
+    form.addEventListener('input', run);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    run();
+    return;
+  }
+  const tray = [], list = $('.msw-calc-sum ul', el), clear = $('[data-clear]', el);
+  const run = () => {
+    const sum = out.map((_, i) => tray.reduce((s, x) => s + (x.v[i] || 0), 0));
+    out.forEach((d, i) => { d.textContent = i ? num(sum[i], sum[i] % 1 ? 1 : 0) + (d.dataset.u ? ' ' + d.dataset.u : '') + (tray.some((x) => x.v[i] === null) ? '+' : '') : money(sum[0]); });
+    $$('[data-low],[data-high]', el).forEach((b) => { const n = sum[b.dataset.at]; b.hidden = !tray.length || tray.some((x) => x.v[b.dataset.at] === null) && !b.dataset.high || !(b.dataset.low ? n < +b.dataset.low : n > +b.dataset.high); });
+    list.replaceChildren();
+    tray.forEach((x, i) => { const li = add(list, 'li', x.name), b = add(li, 'button', '×'); b.type = 'button'; b.dataset.i = i; b.setAttribute('aria-label', list.dataset.x + ': ' + x.name); });
+    clear.hidden = !tray.length;
+  };
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.i) tray.splice(b.dataset.i, 1);
+    else if (b === clear) tray.length = 0;
+    else if ('c' in b.dataset) {
+      $$('.msw-chip[data-c]', el).forEach((x) => x.setAttribute('aria-pressed', x === b));
+      $$('.msw-calc-items li', el).forEach((x) => { x.hidden = !!b.dataset.c && x.dataset.c !== b.dataset.c; });
+    } else { const li = b.closest('li'); tray.push({ name: $('strong', li).textContent, v: JSON.parse(li.dataset.v) }); }
+    run();
+  });
+  run();
+});

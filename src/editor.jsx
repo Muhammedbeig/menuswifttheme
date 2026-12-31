@@ -1,7 +1,7 @@
 /* The menu blocks in the page editor. */
 const { registerBlockType } = wp.blocks;
 const { InspectorControls, useBlockProps, useInnerBlocksProps, MediaUpload, MediaUploadCheck, store: editorStore } = wp.blockEditor;
-const { PanelBody, SelectControl, ToggleControl, RangeControl, TextControl, Button, FormTokenField, Disabled, ExternalLink } = wp.components;
+const { PanelBody, SelectControl, ToggleControl, RangeControl, TextControl, TextareaControl, Button, FormTokenField, Disabled, ExternalLink } = wp.components;
 const { useSelect } = wp.data;
 const { addFilter } = wp.hooks;
 const ServerSideRender = wp.serverSideRender.default || wp.serverSideRender;
@@ -121,6 +121,43 @@ simple('msw/form', ({ a, set }) => <Settings>
   <Text a={a} set={set} k="button" label="Button text" />
   <Text a={a} set={set} k="done" label="Text after sending" />
 </Settings>);
+
+const Count = ({ a, set, k, label }) => <TextControl __next40pxDefaultSize __nextHasNoMarginBottom type="number" min="0" label={label} value={a[k]} onChange={(v) => set({ [k]: Math.max(0, parseInt(v, 10) || 0) })} />;
+
+simple('msw/calc', ({ a, set }) => <Fragment>
+  <Settings title="What to show">
+    <Pick a={a} set={set} k="source" label="Items" list={[['all', 'All items'], ['sections', 'Chosen categories'], ['items', 'Chosen items']]} />
+    {a.source === 'sections' && <Names a={a} set={set} k="sections" label="Categories" list={sections} />}
+    {a.source === 'items' && <Names a={a} set={set} k="ids" label="Items" list={items} />}
+    <Yes a={a} set={set} k="filters" label="Category buttons" />
+    <ExternalLink href={itemsUrl}>Change prices, calories and nutrition</ExternalLink>
+  </Settings>
+  <Settings title="Notes for visitors">
+    <Text a={a} set={set} k="lowFact" label="Note for a low total of" help="Write it as in the menu item, for example Carbs. Empty = no note." />
+    <Count a={a} set={set} k="lowLimit" label="Show it below" />
+    <Text a={a} set={set} k="lowText" label="Text" />
+    <Text a={a} set={set} k="highFact" label="Note for a high total of" help="For example Sodium. Empty = no note." />
+    <Count a={a} set={set} k="highLimit" label="Show it above" />
+    <Text a={a} set={set} k="highText" label="Text" />
+  </Settings>
+</Fragment>);
+
+simple('msw/group', ({ a, set }) => <Fragment>
+  <Settings title="Packages">
+    <TextareaControl __nextHasNoMarginBottom rows={12} label="One package per line" help="Type | Package | Guests | Price | extra | extra. For example: Tenders | 50 pieces | 10 | 149.99 | 1 | 12" value={a.packages.join('\n')} onChange={(v) => set({ packages: v.split('\n') })} />
+    <Text a={a} set={set} k="extras" label="Names of the extras" help="Separated by commas, for example: Side pans, Biscuits" />
+  </Settings>
+  <Settings title="Guests">
+    <Count a={a} set={set} k="min" label="Fewest guests" />
+    <Count a={a} set={set} k="max" label="Most guests" />
+    <Count a={a} set={set} k="start" label="Guests at the start" />
+  </Settings>
+  <Settings title="Something to add">
+    <Text a={a} set={set} k="addName" label="Name" help="For example: Gallon drinks. Empty = nothing to add." />
+    <Text a={a} set={set} k="addPrice" label="Price" />
+    <Count a={a} set={set} k="addGuests" label="One for this many guests" />
+  </Settings>
+</Fragment>);
 
 simple('msw/updated', ({ a, set }) => <Settings>
   <Text a={a} set={set} k="text" label="Text before the date" />

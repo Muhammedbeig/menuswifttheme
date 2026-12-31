@@ -28,6 +28,8 @@ add_action( 'init', function () {
 		'search'     => array( 'Menu search box', 'search', 'Visitors type a dish and see its price.', array( 'placeholder' => $s( '' ), 'button' => $s( '' ), 'label' => $s( '' ), 'quick' => $s( '' ) ) ),
 		'faq'        => array( 'Questions and answers', 'editor-help', 'Questions that open when pressed. Also prepared for Google.', array( 'columns' => $n( 2 ) ) ),
 		'form'       => array( 'Contact form', 'email', 'Visitors write to you. Messages are emailed and kept under Messages.', array( 'topics' => $s( '' ), 'button' => $s( '' ), 'done' => $s( '' ) ) ),
+		'calc'       => array( 'Meal calculator', 'calculator', 'Visitors put dishes together and see the total price, calories and nutrition.', array( 'source' => $s( 'all' ), 'sections' => $list, 'ids' => $list, 'filters' => $b( true ), 'lowFact' => $s( '' ), 'lowLimit' => $n( 0 ), 'lowText' => $s( '' ), 'highFact' => $s( '' ), 'highLimit' => $n( 0 ), 'highText' => $s( '' ) ) ),
+		'group'      => array( 'Group order calculator', 'groups', 'Visitors enter the number of guests and see the packages and the cost per person.', array( 'packages' => array( 'type' => 'array', 'default' => array(), 'items' => array( 'type' => 'string' ) ), 'extras' => $s( '' ), 'min' => $n( 10 ), 'max' => $n( 200 ), 'start' => $n( 25 ), 'addName' => $s( '' ), 'addPrice' => $s( '' ), 'addGuests' => $n( 10 ) ) ),
 		'updated'    => array( 'Updated date', 'calendar-alt', 'Shows when this page was last changed.', array( 'text' => $s( '' ), 'after' => $s( '' ) ) ),
 		'ad'         => array( 'Ad', 'megaphone', 'Shows ad code 1, 2 or 3 from Customize.', array( 'slot' => $n( 1 ) ) ),
 	);
@@ -331,6 +333,99 @@ function msw_block_menu( $a ) {
 	$h .= '<p class="msw-none" hidden>' . esc_html( msw_word( 'none' ) ) . '</p></div>';
 	msw_popup_data( $items );
 	return $h . msw_menu_schema( $items, $sections );
+}
+
+/** How the calculators in the browser write an amount. */
+function msw_money_data() {
+	return ' data-m="' . esc_attr( wp_json_encode( array( msw_opt( 'currency' ), (bool) msw_opt( 'currency_after' ), msw_opt( 'decimal' ) ) ) ) . '"';
+}
+
+function msw_block_calc( $a ) {
+	$items = array();
+	$facts = array();
+	$cats  = array();
+	foreach ( msw_items( array( 'sections' => 'sections' === $a['source'] ? $a['sections'] : array(), 'ids' => 'items' === $a['source'] ? $a['ids'] : array() ) ) as $i ) {
+		$d = $i['d'];
+		if ( ! preg_match( '/\d/', msw_item_price( $d ) ) || ( 'items' === $a['source'] && ! $a['ids'] ) ) {
+			continue;
+		}
+		$i['size'] = '' === $d['price'] ? (string) ( $d['sizes'][0]['label'] ?? '' ) : '';
+		$i['cal']  = '' !== $d['cal'] ? $d['cal'] : ( $d['sizes'][0]['cal'] ?? '' );
+		$i['f']    = array();
+		foreach ( $d['nutrition'] as $x ) {
+			$i['f'][ $x['label'] ] = $x['value'];
+			$facts[ $x['label'] ]  = $facts[ $x['label'] ] ?? trim( preg_replace( '/[\d.,\s]+/', ' ', $x['value'] ) );
+		}
+		if ( $i['section'] ) {
+			$cats[ $i['section']->slug ] = $i['section']->name;
+		}
+		$items[] = $i;
+	}
+	$num = function ( $x ) {
+		// 1,440 is a thousand separator, 1,5 is not.
+		$x = preg_replace( '/(\d)[.,](?=\d{3}(?!\d))/', '$1', (string) $x );
+		return preg_match( '/\d/', $x ) ? msw_number( $x ) : null;
+	};
+	$h  = '<div ' . msw_wrap( $a, 'msw-calc' ) . msw_money_data() . '><div class="msw-calc-sum" aria-live="polite"><dl><div><dt>' . esc_html( msw_word( 'price' ) ) . '</dt><dd></dd></div><div><dt>' . esc_html( msw_word( 'calories' ) ) . '</dt><dd></dd></div>';
+	foreach ( $facts as $k => $unit ) {
+		$h .= '<div><dt>' . esc_html( $k ) . '</dt><dd data-u="' . esc_attr( $unit ) . '"></dd></div>';
+	}
+	$h .= '</dl>';
+	foreach ( array( 'low', 'high' ) as $k ) {
+		$at = array_search( $a[ $k . 'Fact' ], array_keys( $facts ), true );
+		if ( false !== $at && '' !== $a[ $k . 'Text' ] ) {
+			$h .= '<p class="msw-badge" data-' . $k . '="' . (float) $a[ $k . 'Limit' ] . '" data-at="' . ( $at + 2 ) . '" hidden>' . esc_html( $a[ $k . 'Text' ] ) . '</p>';
+		}
+	}
+	$h .= '<ul data-x="' . esc_attr( msw_word( 'calc_remove' ) ) . '"></ul><button type="button" class="msw-chip" data-clear hidden>' . esc_html( msw_word( 'calc_clear' ) ) . '</button></div>';
+	if ( $a['filters'] && count( $cats ) > 1 ) {
+		$h .= '<div class="msw-filters"><button type="button" class="msw-chip" data-c="" aria-pressed="true">' . esc_html( msw_word( 'all' ) ) . '</button>';
+		foreach ( $cats as $slug => $name ) {
+			$h .= '<button type="button" class="msw-chip" data-c="' . esc_attr( $slug ) . '" aria-pressed="false">' . esc_html( $name ) . '</button>';
+		}
+		$h .= '</div>';
+	}
+	$h .= '<ul class="msw-calc-items">';
+	foreach ( $items as $i ) {
+		$price = msw_item_price( $i['d'] );
+		$v     = array( msw_number( $price ), $num( $i['cal'] ) );
+		foreach ( $facts as $k => $unit ) {
+			$v[] = $num( $i['f'][ $k ] ?? '' );
+		}
+		$name = $i['name'] . ( $i['size'] ? ' (' . $i['size'] . ')' : '' );
+		$h   .= '<li data-c="' . esc_attr( $i['section'] ? $i['section']->slug : '' ) . '" data-v="' . esc_attr( wp_json_encode( $v ) ) . '"><p><strong>' . esc_html( $name ) . '</strong><small>' . esc_html( implode( ' • ', array_filter( array( msw_price( $price ), msw_cal( $i['cal'] ) ) ) ) ) . '</small></p><button type="button" class="msw-btn" aria-label="' . esc_attr( msw_word( 'calc_add' ) . ': ' . $name ) . '">' . esc_html( msw_word( 'calc_add' ) ) . '</button></li>';
+	}
+	return $h . '</ul></div>';
+}
+
+function msw_block_group( $a ) {
+	$kinds = array();
+	foreach ( $a['packages'] as $line ) {
+		$x = array_map( 'trim', explode( '|', html_entity_decode( (string) $line ) ) );
+		if ( count( $x ) > 3 && (int) $x[2] > 0 ) {
+			$kinds[ $x[0] ][] = array_merge( array( $x[1], (int) $x[2], msw_number( $x[3] ) ), array_slice( $x, 4 ) );
+		}
+	}
+	if ( ! $kinds ) {
+		return current_user_can( 'edit_posts' ) ? '<p>Add at least one package on the right.</p>' : '';
+	}
+	$min  = max( 1, (int) $a['min'] );
+	$max  = max( $min, (int) $a['max'] );
+	$name = sanitize_text_field( $a['addName'] );
+	$add  = $name && $a['addPrice'] ? array( msw_number( $a['addPrice'] ), max( 1, (int) $a['addGuests'] ) ) : array();
+	$cell = function ( $label ) {
+		return '<div><dt>' . esc_html( $label ) . '</dt><dd></dd></div>';
+	};
+	$h = '<div ' . msw_wrap( $a, 'msw-calc msw-groupcalc' ) . msw_money_data() . ' data-g="' . esc_attr( wp_json_encode( array( array_values( $kinds ), $add ) ) ) . '"><form class="msw-calc-in"><label>' . esc_html( msw_word( 'g_guests' ) ) . ' (' . $min . '–' . $max . ')<input type="number" name="guests" inputmode="numeric" min="' . $min . '" max="' . $max . '" value="' . min( $max, max( $min, (int) $a['start'] ) ) . '"></label><label>' . esc_html( msw_word( 'g_kind' ) ) . '<select name="kind">';
+	foreach ( array_keys( $kinds ) as $n => $k ) {
+		$h .= '<option value="' . $n . '">' . esc_html( $k ) . '</option>';
+	}
+	$h .= '</select></label>' . ( $add ? '<label class="msw-calc-yes"><input type="checkbox" name="add" checked> ' . esc_html( $name . ' (' . msw_price( $a['addPrice'] ) . ')' ) . '</label>' : '' ) . '</form><div class="msw-calc-sum" aria-live="polite"><dl><div class="msw-calc-wide"><dt>' . esc_html( msw_word( 'g_pack' ) ) . '</dt><dd></dd></div>' . $cell( msw_word( 'g_food' ) );
+	$h .= ( $add ? $cell( $name ) : '' ) . $cell( msw_word( 'g_total' ) ) . $cell( msw_word( 'g_person' ) );
+	foreach ( array_filter( array_map( 'trim', explode( ',', $a['extras'] ) ) ) as $x ) {
+		$h .= $cell( $x );
+	}
+	return $h . '</dl></div></div>';
 }
 
 /** Details for the popup: small data at the end of the page instead of hidden HTML. */

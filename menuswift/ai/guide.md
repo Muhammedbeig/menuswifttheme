@@ -43,6 +43,8 @@ You are building or updating a restaurant menu website for a person **without te
 | Coloured banner | `section` with tone `brand`, `accent` or `dark`, with `columns` and `buttons` inside |
 | Questions | `faq` |
 | Contact form | `form`. The owner sets the email address in Customize; tell them to send a test message |
+| Calculator for a meal: price, calories, nutrition | `calc`. The dishes need `nutrition` facts |
+| Calculator for catering or a party | `group` |
 | White cards with free text | `columns` with `box` |
 | Opening hours and similar facts | `table` or `list` |
 | Header, footer, menu links | `set_site`, `set_links`, `set_design` |

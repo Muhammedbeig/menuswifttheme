@@ -286,6 +286,26 @@ class MSW_AI_Blocks {
 		return $this->own( 'form', $v, $extra );
 	}
 
+	private function make_calc( $v, $extra ) {
+		if ( ( 'sections' === $v['source'] && ! $v['categories'] ) || ( 'items' === $v['source'] && ! $v['dishes'] ) ) {
+			$this->errors[] = 'calc: with source "' . $v['source'] . '" also give ' . ( 'items' === $v['source'] ? 'dishes' : 'categories' ) . '.';
+		}
+		$v['sections'] = $v['categories'];
+		$v['ids']      = $v['dishes'];
+		unset( $v['categories'], $v['dishes'] );
+		return $this->own( 'calc', $v, $extra );
+	}
+
+	private function make_group( $v, $extra ) {
+		foreach ( $v['packages'] as $line ) {
+			$x = array_map( 'trim', explode( '|', $line ) );
+			if ( count( $x ) < 4 || (int) $x[2] < 1 || ! preg_match( '/\d/', $x[3] ) ) {
+				$this->errors[] = 'group: "' . $line . '" must look like: Type | Package | Guests | Price | extra | extra.';
+			}
+		}
+		return $this->own( 'group', $v, $extra );
+	}
+
 	private function make_updated( $v, $extra ) {
 		return $this->own( 'updated', $v, $extra );
 	}
@@ -500,7 +520,7 @@ class MSW_AI_Blocks {
 			}
 		}
 		// Lists that the current source does not use would only confuse.
-		if ( 'menu' === $type ) {
+		if ( 'menu' === $type || 'calc' === $type ) {
 			if ( 'sections' !== ( $a['source'] ?? 'all' ) ) {
 				unset( $x['categories'] );
 			}
