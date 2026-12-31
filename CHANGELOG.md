@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+- A round button takes visitors back to the top. It can be switched off under Footer.
+- New setting for a short name next to the logo, with the rest of the site name in the small line below it.
+
 ## 1.4.0
 - New block Meal calculator: visitors put dishes together and see the total price, calories and nutrition.
 - New block Group order calculator: packages, total and cost per person for a number of guests.

@@ -14,6 +14,10 @@ $('.msw-nav')?.addEventListener('click', (e) => {
   if (e.target.closest('a') && burger.getAttribute('aria-expanded') === 'true') burger.click();
 });
 
+/* Back to top: shown when the first screen is out of view */
+const up = $('.msw-top');
+if (up) new IntersectionObserver(([e]) => up.classList.toggle('on', !e.isIntersecting)).observe($('.msw-top-at'));
+
 /* Menus: filter, search and sort */
 const menus = $$('.msw-menu').map((el) => {
   const rows = $$('.msw-card,tr[data-p]', el).map((row, i) => ({ row, i, s: row.dataset.s, p: +row.dataset.p, name: $('.msw-name', row).textContent, text: null }));

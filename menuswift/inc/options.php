@@ -15,7 +15,9 @@ function msw_defaults() {
 		'text_size'       => '16',
 		'width'           => '1240',
 		'header_sticky'   => 1,
+		'header_name'     => '',
 		'header_tagline'  => 1,
+		'to_top'          => 1,
 		'header_search'   => 0,
 		'header_btn_text' => '',
 		'header_btn_url'  => '',
@@ -72,6 +74,20 @@ function msw_opt( $key ) {
 		return $designs[ $design ][ $key ];
 	}
 	return $designs['drive-in'][ $key ] ?? '';
+}
+
+/**
+ * The two lines next to the logo. Site name "Harbour Kitchen Menu Prices" with the short name "Harbour Kitchen"
+ * gives "Harbour Kitchen" and "Menu Prices", so the full name is still read as one.
+ */
+function msw_header_name() {
+	$full  = html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$short = trim( (string) msw_opt( 'header_name' ) );
+	$rest  = $short && 0 === stripos( $full, $short ) ? trim( substr( $full, strlen( $short ) ) ) : '';
+	if ( ! $rest && msw_opt( 'header_tagline' ) ) {
+		$rest = html_entity_decode( get_bloginfo( 'description' ), ENT_QUOTES );
+	}
+	return array( $short ? $short : $full, $rest );
 }
 
 /** Choices for the design settings: used by the settings screen and to check imported designs. */
@@ -242,6 +258,7 @@ function msw_words() {
 		'updated'     => array( 'Updated', 'Aktualisiert', 'Actualizado', 'Mis à jour', 'Aggiornato', 'Atualizado', 'Bijgewerkt' ),
 		'menu'        => array( 'Menu', 'Menü', 'Menú', 'Menu', 'Menu', 'Menu', 'Menu' ),
 		'skip'        => array( 'Skip to content', 'Zum Inhalt', 'Ir al contenido', 'Aller au contenu', 'Vai al contenuto', 'Ir para o conteúdo', 'Naar inhoud' ),
+		'top'         => array( 'Back to top', 'Nach oben', 'Volver arriba', 'Haut de page', 'Torna su', 'Voltar ao topo', 'Naar boven' ),
 		'read'        => array( 'Read more', 'Weiterlesen', 'Leer más', 'Lire la suite', 'Leggi tutto', 'Ler mais', 'Lees meer' ),
 		'notfound'    => array( 'This page was not found', 'Seite nicht gefunden', 'Página no encontrada', 'Page introuvable', 'Pagina non trovata', 'Página não encontrada', 'Pagina niet gevonden' ),
 		'form_name'    => array( 'Your name', 'Dein Name', 'Tu nombre', 'Votre nom', 'Il tuo nome', 'O seu nome', 'Je naam' ),

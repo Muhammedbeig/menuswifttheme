@@ -75,6 +75,7 @@ add_action( 'customize_register', function ( $wp ) {
 			'header_layout'   => array( 'Layout', 'select', $c( 'header_layout' ) ),
 			'header_tone'     => array( 'Background', 'select', $c( 'header_tone' ) ),
 			'header_sticky'   => array( 'Keep the header visible while scrolling', 'checkbox' ),
+			'header_name'     => array( 'Short name next to the logo, such as Harbour Kitchen. The rest of the site name goes in the small line below it. Empty = the full site name, which is hidden when there is a logo.', 'text' ),
 			'header_tagline'  => array( 'Show the tagline under the site name', 'checkbox' ),
 			'header_search'   => array( 'Show a search box', 'checkbox' ),
 			'header_btn_text' => array( 'Button text (empty = no button)', 'text' ),
@@ -84,6 +85,7 @@ add_action( 'customize_register', function ( $wp ) {
 			'footer_tone'  => array( 'Background', 'select', $c( 'footer_tone' ) ),
 			'footer_text'  => array( 'Text under the site name', 'textarea' ),
 			'footer_small' => array( 'Last line ({year} becomes the current year)', 'text' ),
+			'to_top'       => array( 'Show a round button that takes visitors back to the top', 'checkbox' ),
 		) ),
 		'prices' => array( 'Prices and language', '', array(
 			'currency'       => array( 'Currency sign', 'text' ),

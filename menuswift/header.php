@@ -13,9 +13,10 @@
 	<div class="msw-in">
 		<div class="msw-brand">
 			<?php the_custom_logo(); ?>
-			<?php if ( ! has_custom_logo() || display_header_text() ) : ?>
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><strong><?php bloginfo( 'name' ); ?></strong>
-				<?php if ( msw_opt( 'header_tagline' ) && get_bloginfo( 'description' ) ) : ?><small><?php bloginfo( 'description' ); ?></small><?php endif; ?>
+			<?php $msw_name = msw_header_name(); ?>
+			<?php if ( ! has_custom_logo() || msw_opt( 'header_name' ) ) : ?>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><strong><?php echo esc_html( $msw_name[0] ); ?></strong>
+				<?php if ( $msw_name[1] ) : ?><small><?php echo esc_html( $msw_name[1] ); ?></small><?php endif; ?>
 			</a>
 			<?php endif; ?>
 		</div>

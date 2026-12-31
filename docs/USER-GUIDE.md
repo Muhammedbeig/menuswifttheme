@@ -74,8 +74,8 @@ Edit a page, press **+** and add **Contact form**. On the right you can type top
 | Colours | Nine colours |
 | Fonts | Headings, text, prices, thickness, size |
 | Cards, photos and buttons | Whole photo or filled box, corners, outlines, shadow, price style, page width |
-| Header | Layout, background, search box, button, stay visible while scrolling |
-| Footer | Background and texts |
+| Header | Layout, background, short name next to the logo, search box, button, stay visible while scrolling |
+| Footer | Background, texts and the round button back to the top |
 | Prices and language | Currency, 5.99 or 5,99, language of buttons, full menu page |
 | Contact form | Email address for messages |
 | Your own words | Replace any standard word |

@@ -17,6 +17,7 @@
 	</div>
 </footer>
 <?php if ( has_nav_menu( 'phone' ) ) : ?><nav class="msw-phonebar" aria-label="Phone"><?php msw_nav( 'phone', 'msw-plinks' ); ?></nav><?php endif; ?>
+<?php if ( msw_opt( 'to_top' ) ) : ?><i class="msw-top-at" aria-hidden="true"></i><a class="msw-top" href="#top" aria-label="<?php echo esc_attr( msw_word( 'top' ) ); ?>"><?php echo msw_icon( 'up' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a><?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

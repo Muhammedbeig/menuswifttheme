@@ -291,6 +291,12 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:3px;border
 .msw-search .msw-btn{padding-inline:1em}
 }
 
+/* Back to top: appears after the first screen, above the phone bar */
+.msw-top-at{position:absolute;top:0;left:0;width:1px;height:100vh;pointer-events:none}
+.msw-top{position:fixed;right:18px;bottom:18px;z-index:19;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--msw-on-primary);border-radius:50%;background:var(--msw-primary);color:var(--msw-on-primary);box-shadow:0 2px 10px rgb(0 0 0/.28);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.msw-top.on{opacity:1;visibility:visible}
+@media (max-width:767px){.msw-top{right:14px}.msw-has-phonebar .msw-top{bottom:calc(70px + env(safe-area-inset-bottom))}}
+
 /* Comments and page numbers */
 .msw-comments{padding-block:32px 56px}
 .msw-comments ol{padding-left:0;list-style:none}
